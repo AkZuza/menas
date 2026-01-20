@@ -42,6 +42,15 @@ impl Document {
         self.full_path.to_str().unwrap().to_string()
     }
 
+    pub fn get_directory(&self) -> String {
+        self.full_path
+            .parent()
+            .unwrap()
+            .to_str()
+            .unwrap()
+            .to_string()
+    }
+
     pub fn get_size(&self) -> usize {
         self.size
     }
