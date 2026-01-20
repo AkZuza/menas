@@ -17,8 +17,10 @@ impl Document {
 
         match pathbuf.try_exists() {
             Ok(exists) => {
-                // Create the file if it does not exit
-                if !exists {}
+                if !exists {
+                    std::fs::File::create(pathbuf.as_path()).expect("Failed to create file");
+                    println!("Created empty file: {}", pathbuf.display());
+                }
             }
             Err(err) => {
                 eprintln!("{}", err);
