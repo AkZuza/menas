@@ -2,6 +2,45 @@ use std::path::PathBuf;
 
 pub struct Document {
     name: String,
-    path: PathBuf,
+    full_path: PathBuf,
     size: usize,
+}
+
+impl Document {
+    pub fn new(name: &String, directory: &String, size: usize) -> Result<Document, String> {
+        let mut pathbuf = PathBuf::new();
+
+        pathbuf.push(directory);
+        if pathbuf.is_dir() {
+            pathbuf.push(name);
+        }
+
+        match pathbuf.try_exists() {
+            Ok(exists) => {
+                // Create the file if it does not exit
+                if !exists {}
+            }
+            Err(err) => {
+                eprintln!("{}", err);
+            }
+        }
+
+        Ok(Document {
+            name: name.clone(),
+            full_path: pathbuf,
+            size: size,
+        })
+    }
+
+    pub fn get_name(&self) -> &String {
+        &self.name
+    }
+
+    pub fn get_full_path(&self) -> String {
+        self.full_path.to_str().unwrap().to_string()
+    }
+
+    pub fn get_size(&self) -> usize {
+        self.size
+    }
 }
