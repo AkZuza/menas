@@ -1,4 +1,5 @@
 use std::{
+    collections::HashSet,
     fs::{self, write},
     path::Path,
 };
@@ -26,12 +27,31 @@ impl DocumentManager {
     // create_document
     // delete_document
 
+    pub fn get_document(&self, name: &String) -> Result<&Document, String> {
+        match self
+            .cached_documents
+            .iter()
+            .find(|doc| doc.get_name() == name)
+        {
+            Some(doc) => Ok(doc),
+            None => Err(String::from("Failed to retrieve or load the document")),
+        }
+    }
+
     fn serialize_state_and_save(&self, destination: &String) -> Result<bool, String> {
         let yaml = serde_yaml::to_string(self).unwrap();
         let path = Path::new(destination);
 
-        write(path, yaml).unwrap();
-        Ok(true)
+        return match write(path, yaml) {
+            Ok(_) => {
+                println!("Saved Document Manager state");
+                Ok(true)
+            }
+            Err(msg) => {
+                eprintln!("Failed to save Document Manager state: {}", msg);
+                Err(String::from("Failed to save Document manager state"))
+            }
+        };
     }
 
     fn load_and_deserialize_state(source: &String) -> DocumentManager {
