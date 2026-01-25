@@ -4,34 +4,24 @@ use std::path::PathBuf;
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Document {
     name: String,
-    full_path: PathBuf,
+    abs_path: String,
     size: usize,
 }
 
 impl Document {
-    pub fn new(name: &String, directory: &String, size: usize) -> Result<Document, String> {
-        let mut pathbuf = PathBuf::new();
-
-        pathbuf.push(directory);
-        if pathbuf.is_dir() {
-            pathbuf.push(name);
+    pub fn new(name: &String, abs_path: &String, size: usize) -> Result<Document, String> {
+        let file_path = std::path::Path::new(abs_path);
+        if !file_path.is_file() {
+            return Err("abs_path must describe a file, not a directory".to_string());
         }
 
-        match pathbuf.try_exists() {
-            Ok(exists) => {
-                if !exists {
-                    std::fs::File::create(pathbuf.as_path()).expect("Failed to create file");
-                    println!("Created empty file: {}", pathbuf.display());
-                }
-            }
-            Err(err) => {
-                eprintln!("{}", err);
-            }
+        if !file_path.is_absolute() {
+            return Err("abs_path must be an absolute path to a file".to_string());
         }
 
         Ok(Document {
             name: name.clone(),
-            full_path: pathbuf,
+            abs_path: abs_path.clone(),
             size: size,
         })
     }
@@ -40,20 +30,15 @@ impl Document {
         &self.name
     }
 
-    pub fn get_full_path(&self) -> String {
-        self.full_path.to_str().unwrap().to_string()
-    }
-
-    pub fn get_directory(&self) -> String {
-        self.full_path
-            .parent()
-            .unwrap()
-            .to_str()
-            .unwrap()
-            .to_string()
+    pub fn get_abs_path(&self) -> &String {
+        &self.abs_path
     }
 
     pub fn get_size(&self) -> usize {
         self.size
+    }
+
+    pub fn get_stream<'a>(&'a self) -> DocumentStream<'a> {
+        DocumentStream::create(self)
     }
 }
