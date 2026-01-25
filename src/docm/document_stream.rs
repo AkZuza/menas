@@ -128,4 +128,32 @@ mod tests {
             stream.write_string(&"hello World".to_string());
         }
     }
+
+    #[test]
+    fn writing_to_and_then_reading_from_save_file_should_be_same() {
+        let temp_dir = get_temp_directory_path();
+        let test_file_path = temp_dir.join("test.txt");
+        let test_content = String::from("Hello this is test content that should match");
+        let file_path = test_file_path.to_str().unwrap().to_string();
+
+        let document = match Document::new(&"Test File".to_string(), &file_path, 0) {
+            Ok(document) => document,
+            Err(_) => panic!("Failed to create test document"),
+        };
+
+        {
+            let mut stream = document.get_stream();
+            stream.write_string(&test_content);
+        }
+
+        {
+            let stream = document.get_stream();
+            let result_content = stream.read_string();
+
+            assert_eq!(
+                result_content, test_content,
+                "Write operation then subsequent read operation did not yeild same content"
+            );
+        }
+    }
 }
