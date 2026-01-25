@@ -33,3 +33,61 @@ impl<'a> DocumentStream<'a> {
         self.data = result.to_vec();
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use super::*;
+
+    fn get_temp_directory_path() -> PathBuf {
+        let mut cur_dir = std::env::current_dir().unwrap();
+        cur_dir.push("temp");
+        cur_dir
+    }
+
+    fn create_empty_file_document() -> Result<Document, String> {
+        let temp_dir = get_temp_directory_path();
+        let empty_file = temp_dir.join("empty_file.txt");
+
+        Document::new(
+            &"Empty File".to_string(),
+            &empty_file.to_str().unwrap().to_string(),
+            0,
+        )
+    }
+
+    fn create_not_empty_file_document() -> Result<Document, String> {
+        let temp_dir = get_temp_directory_path();
+        let not_empty_file = temp_dir.join("not_empty_file.txt");
+
+        Document::new(
+            &"Not empty File".to_string(),
+            &not_empty_file.to_str().unwrap().to_string(),
+            0,
+        )
+    }
+
+    #[test]
+    fn empty_file_should_give_empty_data_vec() {
+        let doc = create_empty_file_document().unwrap();
+        let stream = doc.get_stream();
+
+        let contents = stream.read_bytes();
+        assert!(
+            contents.is_empty(),
+            "empty_file.txt should give 0 bytes of data"
+        );
+    }
+
+    #[test]
+    fn not_empty_file_should_have_data() {
+        let doc = create_not_empty_file_document().unwrap();
+        let stream = doc.get_stream();
+        let contents = stream.read_bytes();
+        assert!(
+            !contents.is_empty(),
+            "not_empty_file.txt should not be empty"
+        );
+    }
+}
