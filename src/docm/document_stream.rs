@@ -7,7 +7,7 @@ pub struct DocumentStream<'a> {
 }
 
 impl<'a> DocumentStream<'a> {
-    pub fn create(document: &'a Document) -> DocumentStream {
+    pub fn create(document: &'a Document) -> DocumentStream<'a> {
         DocumentStream {
             document,
             data: Vec::new(),
