@@ -41,6 +41,12 @@ impl<'a> DocumentStream<'a> {
     }
 }
 
+impl<'a> Drop for DocumentStream<'a> {
+    fn drop(&mut self) {
+        let file = std::fs::File::open(self.document.get_abs_path());
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use std::path::PathBuf;
