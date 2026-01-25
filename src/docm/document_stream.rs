@@ -81,6 +81,17 @@ mod tests {
         )
     }
 
+    fn create_no_file_document() -> Result<Document, String> {
+        let temp_dir = get_temp_directory_path();
+        let uncreated_file = temp_dir.join("unmade_file.txt");
+
+        Document::new(
+            &"Does not point to a file".to_string(),
+            &uncreated_file.to_str().unwrap().to_string(),
+            0,
+        )
+    }
+
     #[test]
     fn empty_file_should_give_empty_data_vec() {
         let doc = create_empty_file_document().unwrap();
