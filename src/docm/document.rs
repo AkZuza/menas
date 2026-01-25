@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
+
+use crate::docm::document_stream::DocumentStream;
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Document {
