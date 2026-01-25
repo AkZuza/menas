@@ -1,3 +1,5 @@
+use std::io::Read;
+
 use crate::docm::document::Document;
 
 pub struct DocumentStream<'a> {
@@ -8,10 +10,15 @@ pub struct DocumentStream<'a> {
 
 impl<'a> DocumentStream<'a> {
     pub fn create(document: &'a Document) -> DocumentStream<'a> {
+        let file_path = document.get_abs_path();
+        let mut file = std::fs::File::open(file_path).unwrap();
+        let mut data: Vec<u8> = Vec::new();
+
+        let size = file.read_to_end(&mut data).unwrap();
         DocumentStream {
             document,
-            data: Vec::new(),
-            size: 0,
+            data: data,
+            size: size,
         }
     }
 
