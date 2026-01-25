@@ -114,4 +114,18 @@ mod tests {
             "not_empty_file.txt should not be empty"
         );
     }
+
+    #[test]
+    #[should_panic]
+    fn panic_on_writing_to_non_existent_file_when_going_out_of_scope() {
+        let document = create_no_file_document().unwrap();
+        let file_path = document.get_abs_path();
+
+        std::fs::remove_file(file_path).unwrap();
+
+        {
+            let mut stream = document.get_stream();
+            stream.write_string(&"hello World".to_string());
+        }
+    }
 }
