@@ -12,9 +12,6 @@ pub struct Document {
 impl Document {
     pub fn new(name: &String, abs_path: &String, size: usize) -> Result<Document, String> {
         let file_path = std::path::Path::new(abs_path);
-        if !file_path.is_file() {
-            return Err("abs_path must describe a file, not a directory".to_string());
-        }
 
         if !file_path.is_absolute() {
             return Err("abs_path must be an absolute path to a file".to_string());
