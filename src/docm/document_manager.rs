@@ -1,5 +1,4 @@
 use std::{
-    fmt::format,
     fs::{self, write},
     path::Path,
 };
@@ -21,8 +20,25 @@ impl DocumentManager {
         DocumentManager::load_and_deserialize_state(&path)
     }
 
-    // TODO
-    // create_document
+    pub fn create_document(
+        &mut self,
+        name: &String,
+        abs_path: &String,
+        data: &Vec<u8>,
+    ) -> Result<u64, String> {
+        let new_id = self.cached_documents.iter().count() as u64;
+
+        if self.get_document_by_name(name).is_some() {
+            return Err(format!("Document of name \"{}\" already exists", name));
+        }
+
+        let new_size = data.iter().count();
+        let new_document = Document::new(new_id, name, abs_path, new_size)?;
+
+        let mut stream = new_document.get_stream();
+        stream.write_bytes(data);
+        Ok(new_id)
+    }
 
     pub fn delete_document(
         &mut self,
