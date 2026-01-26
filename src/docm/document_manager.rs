@@ -23,7 +23,48 @@ impl DocumentManager {
 
     // TODO
     // create_document
-    // delete_document
+
+    pub fn delete_document(
+        &mut self,
+        id: Option<u64>,
+        name: Option<&String>,
+    ) -> Result<(), String> {
+        if id.is_none() && name.is_none() {
+            return Err("Both id and name cannot be None".to_string());
+        }
+
+        if id.is_some() {
+            let id = id.unwrap();
+            match self
+                .cached_documents
+                .iter()
+                .position(|document| document.get_id() == id)
+            {
+                Some(idx) => {
+                    self.cached_documents.remove(idx);
+                    return Ok(());
+                }
+                None => println!("Document of id \"{}\" not found", id),
+            };
+        }
+
+        if name.is_some() {
+            let name = name.unwrap();
+            match self
+                .cached_documents
+                .iter()
+                .position(|doc| doc.get_name() == name)
+            {
+                Some(idx) => {
+                    self.cached_documents.remove(idx);
+                    return Ok(());
+                }
+                None => println!("Document of name \"{}\" not found", name),
+            }
+        }
+
+        Ok(())
+    }
 
     pub fn put_document(
         &self,
