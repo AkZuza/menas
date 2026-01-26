@@ -1,5 +1,5 @@
 use std::{
-    collections::HashSet,
+    fmt::format,
     fs::{self, write},
     path::Path,
 };
@@ -22,10 +22,40 @@ impl DocumentManager {
     }
 
     // TODO
-    // get_document
-    // put_document
     // create_document
     // delete_document
+
+    pub fn put_document(
+        &self,
+        id: Option<u64>,
+        name: Option<&String>,
+        data: &Vec<u8>,
+    ) -> Result<u64, String> {
+        if id.is_none() && name.is_none() {
+            return Err("Both id and name cannot be None".to_string());
+        }
+
+        let bytes_to_write = data.iter().count() as u64;
+        let document = if id.is_some() {
+            let id = id.unwrap();
+            match self.get_document_by_id(id) {
+                Some(document) => document,
+                None => return Err(format!("Document by id \"{}\" does not exist", id)),
+            }
+        } else if name.is_some() {
+            let name = name.unwrap();
+            match self.get_document_by_name(name) {
+                Some(document) => document,
+                None => return Err(format!("Document by name \"{}\" does not exist", name)),
+            }
+        } else {
+            return Err("Document does not exist".to_string());
+        };
+
+        let mut stream = document.get_stream();
+        stream.write_bytes(data);
+        Ok(bytes_to_write)
+    }
 
     pub fn get_document_by_id(&self, id: u64) -> Option<&Document> {
         self.cached_documents.iter().find(|doc| doc.get_id() == id)
