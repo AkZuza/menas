@@ -48,6 +48,10 @@ impl<'a> DocumentStream<'a> {
         self.size = self.data.iter().count();
         self.dirty = true
     }
+
+    pub fn get_size(&self) -> usize {
+        self.size
+    }
 }
 
 impl<'a> Drop for DocumentStream<'a> {
