@@ -27,15 +27,14 @@ impl DocumentManager {
     // create_document
     // delete_document
 
-    pub fn get_document(&self, name: &String) -> Result<&Document, String> {
-        match self
-            .cached_documents
+    pub fn get_document_by_id(&self, id: u64) -> Option<&Document> {
+        self.cached_documents.iter().find(|doc| doc.get_id() == id)
+    }
+
+    pub fn get_document_by_name(&self, name: &String) -> Option<&Document> {
+        self.cached_documents
             .iter()
             .find(|doc| doc.get_name() == name)
-        {
-            Some(doc) => Ok(doc),
-            None => Err(String::from("Failed to retrieve or load the document")),
-        }
     }
 
     fn serialize_state_and_save(&self, destination: &String) -> Result<bool, String> {
