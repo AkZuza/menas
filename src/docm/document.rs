@@ -4,13 +4,14 @@ use crate::docm::document_stream::DocumentStream;
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Document {
+    id: u64,
     name: String,
     abs_path: String,
     size: usize,
 }
 
 impl Document {
-    pub fn new(name: &String, abs_path: &String, size: usize) -> Result<Document, String> {
+    pub fn new(id: u64, name: &String, abs_path: &String, size: usize) -> Result<Document, String> {
         let file_path = std::path::Path::new(abs_path);
 
         if !file_path.is_absolute() {
@@ -18,6 +19,7 @@ impl Document {
         }
 
         Ok(Document {
+            id: 0,
             name: name.clone(),
             abs_path: abs_path.clone(),
             size: size,

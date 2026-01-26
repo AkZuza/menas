@@ -91,6 +91,7 @@ mod tests {
         let empty_file = temp_dir.join("empty_file.txt");
 
         Document::new(
+            0,
             &"Empty File".to_string(),
             &empty_file.to_str().unwrap().to_string(),
             0,
@@ -102,6 +103,7 @@ mod tests {
         let not_empty_file = temp_dir.join("not_empty_file.txt");
 
         Document::new(
+            0,
             &"Not empty File".to_string(),
             &not_empty_file.to_str().unwrap().to_string(),
             0,
@@ -113,6 +115,7 @@ mod tests {
         let uncreated_file = temp_dir.join("unmade_file.txt");
 
         Document::new(
+            0,
             &"Does not point to a file".to_string(),
             &uncreated_file.to_str().unwrap().to_string(),
             0,
@@ -163,7 +166,7 @@ mod tests {
         let test_content = String::from("Hello this is test content that should match");
         let file_path = test_file_path.to_str().unwrap().to_string();
 
-        let document = match Document::new(&"Test File".to_string(), &file_path, 0) {
+        let document = match Document::new(0, &"Test File".to_string(), &file_path, 0) {
             Ok(document) => document,
             Err(msg) => panic!("Failed to create test document: {}", msg),
         };
