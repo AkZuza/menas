@@ -154,6 +154,15 @@ impl DocumentManager {
     }
 }
 
+impl Drop for DocumentManager {
+    fn drop(&mut self) {
+        match self.serialize_state_and_save(&self.config_path) {
+            Ok(_) => {}
+            Err(err) => {}
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
