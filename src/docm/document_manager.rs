@@ -16,9 +16,8 @@ struct DocumentManager {
 }
 
 impl DocumentManager {
-    pub fn new() -> DocumentManager {
-        let path: String = DOCUMENT_MANAGER_PATH.to_string();
-        DocumentManager::load_and_deserialize_state(&path)
+    pub fn new(config_path: &String) -> DocumentManager {
+        DocumentManager::load_and_deserialize_state(config_path)
     }
 
     pub fn create_document(
