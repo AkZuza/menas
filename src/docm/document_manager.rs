@@ -158,7 +158,7 @@ impl Drop for DocumentManager {
     fn drop(&mut self) {
         match self.serialize_state_and_save(&self.config_path) {
             Ok(_) => {}
-            Err(err) => {}
+            Err(_) => {}
         }
     }
 }
@@ -172,9 +172,10 @@ mod tests {
 
     #[test]
     fn document_manager_create_fresh_on_load_if_config_not_found() {
+        std::fs::remove_file(TEMP_DOCUMENT_MANAGER_PATH).unwrap();
         {
             let config_path = String::from(TEMP_DOCUMENT_MANAGER_PATH);
-            let doc_manager = DocumentManager::new(&config_path);
+            DocumentManager::new(&config_path);
         }
 
         assert!(
