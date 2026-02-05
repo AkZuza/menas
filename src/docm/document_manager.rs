@@ -10,6 +10,7 @@ static DOCUMENT_MANAGER_PATH: &str = "document_manager.yaml";
 
 #[derive(Serialize, Deserialize, Debug)]
 struct DocumentManager {
+    config_path: String,
     allowed_directories: Vec<String>,
     cached_documents: Vec<Document>,
 }
@@ -145,6 +146,7 @@ impl DocumentManager {
         let dm: DocumentManager = match yaml {
             Ok(contents) => serde_yaml::from_str(&contents).unwrap(),
             Err(_) => DocumentManager {
+                config_path: source.clone(),
                 allowed_directories: Vec::new(),
                 cached_documents: Vec::new(),
             },
