@@ -153,3 +153,24 @@ impl DocumentManager {
         dm
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    static TEMP_BASE_PATH: &str = "temp";
+    static TEMP_DOCUMENT_MANAGER_PATH: &str = "temp/document_manager";
+
+    #[test]
+    fn document_manager_create_fresh_on_load_if_config_not_found() {
+        {
+            let config_path = String::from(TEMP_DOCUMENT_MANAGER_PATH);
+            let doc_manager = DocumentManager::new(&config_path);
+        }
+
+        assert!(
+            std::fs::exists(TEMP_DOCUMENT_MANAGER_PATH).unwrap(),
+            "Failed to create fresh document manager config"
+        );
+    }
+}
